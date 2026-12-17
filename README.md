@@ -33,18 +33,33 @@ WxAgent 使用 iLink Bot 协议连接微信，接收消息后调用大模型和�
 | 集成 | 飞书文档、云空间、多维表格与日历工具，MCP 外部工具接入 |
 | 管理面板 | 服务启停、模型配置、运行日志、工具和 MCP 管理 |
 
+## 工作方式
+
+```mermaid
+flowchart LR
+    accTitle: WxAgent 工作方式
+    accDescr: 微信消息由本地 WxAgent 处理，Agent 调用模型 API、本地工具或外部集成后返回结果。
+    wechat["微信"] <--> agent["本地 WxAgent"]
+    agent <--> model["模型 API"]
+    agent <--> tools["本地工具"]
+    agent <--> integration["飞书 API / MCP"]
+```
+
+飞书目前作为工具集成提供文档、消息、日历等操作；微信是聊天入口。后端与消息流详见 [架构说明](docs/architecture.md)。
+
 ## 快速开始
 
 需要 Python 3.11+、模型 API Key，以及用于扫码连接的微信。项目以 Windows 为主要运行环境，部分系统工具依赖 Windows。
 
 ### 1. 安装
 
-建议在独立的 Python 虚拟环境中安装。以下命令使用 PowerShell：
+以下使用 PowerShell 克隆仓库并创建独立的服务虚拟环境。后续启动命令均在项目根目录执行：
 
 ```powershell
 git clone https://github.com/Elaine-one/WxAgent.git
 cd WxAgent
-python -m pip install -r requirements.txt
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
@@ -64,36 +79,49 @@ LLM_MODEL=deepseek-chat
 ### 3. 启动
 
 ```powershell
-python main.py
+.\.venv\Scripts\python.exe main.py
 ```
 
 按终端提示使用手机微信扫码。连接后即可向 Bot 发送消息。
 
+首次启动会创建 `workspace/` 及其中的工具虚拟环境，并安装 `config.yaml` 中指定的基础包，需要联网下载依赖。服务使用的 `.venv/` 与工具使用的 `workspace/.venv/` 分开维护。向量检索首次使用嵌入模型时，也可能需要下载模型文件，详见 [首次初始化](docs/reference.md#首次初始化)。
+
 也可以在终端中调试，不连接微信（仍需配置模型 API）：
 
 ```powershell
-python main.py --dry-run
+.\.venv\Scripts\python.exe main.py --dry-run
 ```
 
 ### Web 管理面板（可选）
 
-首次构建前端需要 Node.js 和 npm：
+首次构建前端需要 Node.js 和 npm。Node.js 需满足锁定依赖的 `^20.19.0 || >=22.12.0` 要求，建议使用 22.12 及以上版本：
 
 ```powershell
 cd web/frontend
 npm ci
 npm run build
 cd ../..
-python web/run_web.py
+.\.venv\Scripts\python.exe web/run_web.py
 ```
 
 打开 <http://127.0.0.1:8765>，可查看服务状态、修改配置和管理工具。前端开发说明见 [web/frontend/README.md](web/frontend/README.md)。
 
 ## 界面预览
 
-[![微信对话与 MCP 管理面板](docs/assets/wechat-demo.png)](docs/assets/wechat-demo.png)
+### 微信对话
 
-微信对话中调用 Python 生成图表并返回图片，后台显示已连接的 MCP 服务。点击图片可查看原图。
+[![微信对话与 MCP 管理面板完整界面](docs/assets/wechat-demo.png)](docs/assets/wechat-demo.png)
+
+在微信中提供数据并请求生成图表，Agent 调用 Python 后返回图片，后台显示 MCP 服务状态。点击截图可查看原图。
+
+<details>
+<summary>查看管理面板：工作区配置</summary>
+
+[![工作区目录、子目录与工具虚拟环境包配置](docs/assets/workspace-panel.png)](docs/assets/workspace-panel.png)
+
+面板提供工作区目录、基础包及完整包配置。点击截图可查看原图。
+
+</details>
 
 ## 文档
 
@@ -101,6 +129,7 @@ python web/run_web.py
 | --- | --- |
 | [配置与使用参考](docs/reference.md) | 模型配置、工具分类、可选依赖、面板页面与常见问题 |
 | [架构与扩展](docs/architecture.md) | 运行架构、状态流转、目录结构、工具扩展与协议 |
+| [Skill 使用说明](tools/skills/README.md) | Skill 目录用途、创建方式、文件格式与触发规则 |
 | [前端开发说明](web/frontend/README.md) | 管理面板的开发、构建、路由与 API |
 
 ## License

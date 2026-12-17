@@ -22,6 +22,7 @@ docs/*
 docs/assets/*
 !docs/assets/wechat-demo.png
 !docs/assets/cover.png
+!docs/assets/workspace-panel.png
 .trae
 CLAUDE.md
 .claude/
@@ -58,8 +59,10 @@ web/frontend/node_modules/
 Thumbs.db
 desktop.ini
 
-# 动态生成的 Skill 文件
-tools/skills/
+# 本地创建或生成的 Skill 默认不提交；保留使用说明
+tools/skills/*
+!tools/skills/__init__.py
+!tools/skills/README.md
 
 # 临时文件
 *.tmp
