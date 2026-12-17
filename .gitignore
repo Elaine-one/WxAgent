@@ -14,8 +14,14 @@ test_*.py
 # 工作区（Agent 写操作限制在此）
 workspace/
 
-# 文档（仅本地参考，不提交）
-docs/
+# 本地参考文档默认不提交；以下为仓库公开文档及截图
+docs/*
+!docs/architecture.md
+!docs/reference.md
+!docs/assets/
+docs/assets/*
+!docs/assets/wechat-demo.png
+!docs/assets/cover.png
 .trae
 CLAUDE.md
 .claude/
