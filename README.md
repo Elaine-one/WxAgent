@@ -93,7 +93,7 @@ python web/run_web.py
 
 [![微信对话与 MCP 管理面板](docs/assets/wechat-demo.png)](docs/assets/wechat-demo.png)
 
-微信对话中调用 Python 生成图表并返回图片，后台显示已连接的 MCP 服务。截图取自 6 月 10 日的实际演示，点击可查看原图。
+微信对话中调用 Python 生成图表并返回图片，后台显示已连接的 MCP 服务。点击图片可查看原图。
 
 ## 文档
 
