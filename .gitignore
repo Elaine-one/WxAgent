@@ -22,7 +22,6 @@ docs/*
 docs/assets/*
 !docs/assets/wechat-demo.png
 !docs/assets/cover.png
-!docs/assets/wechat-chat.png
 !docs/assets/workspace-panel.png
 .trae
 CLAUDE.md

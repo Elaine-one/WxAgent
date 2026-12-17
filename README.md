@@ -110,11 +110,9 @@ cd ../..
 
 ### 微信对话
 
-<p>
-  <a href="docs/assets/wechat-demo.png"><img src="docs/assets/wechat-chat.png" alt="通过微信请求 Python 生成图表并接收图片" width="650"></a>
-</p>
+[![微信对话与 MCP 管理面板完整界面](docs/assets/wechat-demo.png)](docs/assets/wechat-demo.png)
 
-在微信中提供数据并请求生成图表，Agent 调用 Python 后返回图片。点击截图可查看完整界面。
+在微信中提供数据并请求生成图表，Agent 调用 Python 后返回图片，后台显示 MCP 服务状态。点击截图可查看原图。
 
 <details>
 <summary>查看管理面板：工作区配置</summary>
