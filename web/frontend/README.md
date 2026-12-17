@@ -18,14 +18,15 @@ WxAgent 智能体的 Web 管理面板，提供可视化配置、服务管理、�
 
 ### 前置要求
 
-- Node.js 18+
+- Node.js：`^20.19.0 || >=22.12.0`，建议使用 22.12 及以上版本；该范围与锁定的 Vite 8 依赖一致
+- npm，使用仓库中的 `package-lock.json` 安装依赖
 - 后端服务运行在 `http://127.0.0.1:8765`（或通过 Vite 代理）
 
 ### 安装与启动
 
 ```bash
 cd web/frontend
-npm install
+npm ci
 npm run dev
 ```
 
